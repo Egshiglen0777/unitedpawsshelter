@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Donate • United Paws Shelter (UPS)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#0b0f14; color:#e9eef7; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px; }
+    .card { background:#111826; border:1px solid #1f2a3a; border-radius: 16px; padding: 18px; margin: 14px 0; }
+    h1,h2 { margin: 0 0 10px; }
+    .grid { display:grid; gap:14px; grid-template-columns: 1fr; }
+    @media (min-width: 860px){ .grid { grid-template-columns: 1fr 1fr; } }
+    .badge { display:inline-block; padding: 6px 10px; border-radius: 999px; background:#0b1220; border:1px solid #223045; font-size: 12px; }
+    .muted { opacity:.85; line-height:1.5; }
+    .addr { word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    button {
+      width: 100%;
+      background:#0b1220; color:#e9eef7;
+      border:1px solid #223045; border-radius: 12px;
+      padding: 12px; cursor: pointer; font-weight: 700;
+    }
+    button:hover { filter: brightness(1.1); }
+    .qr { display:flex; justify-content:center; padding: 10px 0; }
+    .qr img { border-radius: 12px; border:1px solid #223045; background:#fff; }
+    .pillrow { display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+    .pill { padding: 8px 10px; border-radius: 999px; border:1px solid #223045; background:#0b1220; font-size: 12px; opacity:.9; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">UPS • United Paws Shelter</span>
+      <h1 style="margin-top:10px;">Donate & Save a Pawtner 🐾</h1>
+      <p class="muted">
+        United Paws Shelter (Mongolia). Winter support for rescued dogs — food, medical care, and warm shelter.
+      </p>
+      <div class="pillrow">
+        <div class="pill">Baawgai</div>
+        <div class="pill">Sharkow</div>
+        <div class="pill">Zuzu</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- SOL -->
+      <div class="card">
+        <h2>Donate with SOL</h2>
+        <p class="muted">Copy the Solana wallet address or scan the QR.</p>
+
+        <div class="qr">
+          <img
+            alt="SOL QR"
+            width="180"
+            height="180"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=D3jQrBTfpj66T3uwzxri7HxhvET1fyjWmAhup7UCwVro"
+          />
+        </div>
+
+        <div class="card" style="background:#0b1220; border-color:#223045;">
+          <div class="muted" style="margin-bottom:6px;">Solana address</div>
+          <div class="addr" id="sol-addr">D3jQrBTfpj66T3uwzxri7HxhvET1fyjWmAhup7UCwVro</div>
+        </div>
+
+        <button onclick="copyAddr('sol-addr','sol-copied')">Copy SOL Address</button>
+        <p class="muted" id="sol-copied" style="margin-top:10px;"></p>
+      </div>
+
+      <!-- ETH -->
+      <div class="card">
+        <h2>Donate with ETH</h2>
+        <p class="muted">Copy the Ethereum wallet address or scan the QR.</p>
+
+        <div class="qr">
+          <img
+            alt="ETH QR"
+            width="180"
+            height="180"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0xe6f2b7f3833175a6E0F7cE7651174C949eae753F"
+          />
+        </div>
+
+        <div class="card" style="background:#0b1220; border-color:#223045;">
+          <div class="muted" style="margin-bottom:6px;">Ethereum address</div>
+          <div class="addr" id="eth-addr">0xe6f2b7f3833175a6E0F7cE7651174C949eae753F</div>
+        </div>
+
+        <button onclick="copyAddr('eth-addr','eth-copied')">Copy ETH Address</button>
+        <p class="muted" id="eth-copied" style="margin-top:10px;"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>After you donate</h2>
+      <p class="muted">
+        Please screenshot your transaction and send it to our team.
+        We will issue your <b>“Saved a Pawtner” Certificate</b> and record your virtual adoption.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function copyAddr(id, msgId) {
+      const text = document.getElementById(id).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById(msgId).textContent = "Copied ✅";
+        setTimeout(() => document.getElementById(msgId).textContent = "", 1800);
+      });
+    }
+  </script>
+</body>
+</html>
